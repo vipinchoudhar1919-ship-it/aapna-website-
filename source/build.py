@@ -118,7 +118,7 @@ for x in S:
     add(x['path'],f'{x["name"]} services | AAPNA Infotech' if 'service' not in x['name'].lower() else f'{x["name"]} | AAPNA Infotech',x['lead'],b,[{"@type":"Service","name":x['name'],"description":x['lead'],"url":SITE+x['path'],"provider":{"@id":SITE+"/#org"}}]+([faqld(x['faq'])] if x['faq'] else []),[("Home","/"),("Services","/services/"),(x['name'],x['path'])])
 # Industries
 for x in IND:
-    b=phead([("Home","/"),("Industries",None),(x['name'],None)],x['head'],x['lead'],f'<div class="actions">{btn("Talk to a specialist","/contact/")}</div>',vis({'/mort':'automation','/fint':'quality','/heal':'ai','/ener':'digital'}[x['path'][:5]]))
+    b=phead([("Home","/"),("Industries",None),(x['name'],None)],x['head'],x['lead'],f'<div class="actions">{btn("Talk to a specialist","/contact/")}</div>',vis({'/mort':'ind-mortgage','/fint':'ind-fintech','/heal':'ind-healthcare','/ener':'ind-energy'}[x['path'][:5]]))
     b+=band(f'<div class="split"><h2>What we bring</h2><p class="lead">{E(x["intro"])}</p></div>')
     if x['flow']:b+=f'<section class="band" style="padding-top:0"><div class="wrap">{flowx(x["flow"])}</div></section>'
     b+=band(cards(x['items']),'field-pale','How we help')+band('<div class="three">'+''.join(case(k) for k in x['cases'][:3])+'</div>','field-white','Related work')
